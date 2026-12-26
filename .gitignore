@@ -1,0 +1,8 @@
+AGENTS.md
+node_modules/
+.svelte-kit/
+build/
+dist/
+_site/
+.env
+.DS_Store
