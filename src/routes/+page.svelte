@@ -141,7 +141,7 @@
 				<div class="space-y-6">
 					<div class="space-y-3.5">
 						<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
-							<span class="text-[#4f80d8]">POWERED BY</span>
+							<span class="text-[#edf1f5]">POWERED BY</span>
 							<span class="text-[#7ebae4]"> NIXOS</span>
 						</div>
 						<h1 class="font-sans text-3xl leading-[1.12] font-semibold tracking-tight text-[#edf1f5] sm:text-[40px]">
