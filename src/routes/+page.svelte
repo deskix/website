@@ -134,9 +134,10 @@
 	<main class="relative overflow-x-clip bg-[#090a0c]">
 		<CircuitBg class="opacity-[0.045]" />
 
-		<div class="relative z-10 mx-auto max-w-[1180px] space-y-20 px-5 py-12 sm:py-16">
+		<div class="relative z-10 mx-auto max-w-[1180px] px-5">
 			<!-- Hero -->
-			<section class="grid items-center gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
+			<section class="flex min-h-[calc(100vh-45px)] items-center py-12">
+				<div class="grid w-full items-center gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
 				<div class="min-w-0 space-y-3.5">
 					<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
 						<span class="text-[#edf1f5]">POWERED BY</span>
@@ -203,10 +204,12 @@
 						</div>
 					</div>
 				</div>
+				</div>
 			</section>
 
+			<div class="space-y-20 pt-12 pb-16 sm:pt-16 sm:pb-20">
 			<!-- Section A: Unbrickable by design -->
-			<section id="rollbacks" class="space-y-4">
+			<section id="rollbacks" class="scroll-mt-16 space-y-4">
 				<div class="flex flex-wrap items-end justify-between gap-2">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Unbrickable by design
@@ -217,7 +220,7 @@
 			</section>
 
 			<!-- Section B: Asymmetric Architecture Spec Sheet -->
-			<section id="architecture" class="grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-start lg:gap-12">
+			<section id="architecture" class="scroll-mt-16 grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-start lg:gap-12">
 				<div class="space-y-3">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Zero-trust architecture
@@ -241,7 +244,7 @@
 			</section>
 
 			<!-- Section C: Declarative modules -->
-			<section id="modules" class="space-y-4">
+			<section id="modules" class="scroll-mt-16 space-y-4">
 				<div class="flex flex-wrap items-end justify-between gap-2">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Declarative modules
@@ -326,7 +329,7 @@
 			</section>
 
 			<!-- Section D: Self-Hosted vs Deskix Cloud -->
-			<section id="cloud" class="space-y-4">
+			<section id="cloud" class="scroll-mt-16 space-y-4">
 				<div class="flex flex-wrap items-end justify-between gap-2">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Deployment options
@@ -373,6 +376,7 @@
 					</div>
 				</div>
 			</section>
+			</div>
 		</div>
 	</main>
 
