@@ -11,11 +11,12 @@
 
 	type CmdKey = 'sandbox' | 'server' | 'bind';
 
-	const heroCommands: Record<CmdKey, { label: string; cmd: string; note: string }> = {
+	const heroCommands: Record<CmdKey, { label: string; cmd: string; note: string; subnote?: string }> = {
 		sandbox: {
 			label: 'Sandbox',
 			cmd: 'nix run github:deskix/deskix#sandbox',
-			note: 'Spin up a local demo with a control server and 2 test VMs so you can try Deskix right away (login: admin / deskix-demo, pass -- --reset to start fresh)'
+			note: 'Spin up a local demo with a control server and 2 test VMs so you can try Deskix right away',
+			subnote: 'Login: admin / deskix-demo, pass -- --reset to start fresh'
 		},
 		server: {
 			label: 'Server',
@@ -25,7 +26,7 @@
 		bind: {
 			label: 'Bind',
 			cmd: 'nix run github:deskix/deskix#deskix-node -- bind http://10.0.2.2:8080',
-			note: 'Connect a NixOS machine to your server. It prints a 6-digit code that you approve in the web console'
+			note: 'Connect a NixOS machine to your server with a unique per-machine key and one-click approval, without sharing passwords or root SSH access'
 		}
 	};
 
@@ -155,7 +156,7 @@
 						<span class="block">at your fingertips</span>
 					</h1>
 					<p class="max-w-[54ch] text-sm leading-relaxed text-[#bcc4ce]">
-						Open-source control plane for NixOS workstations and endpoints. Push signed closures over pull-only WebSockets, deliver secrets straight to RAM, and automatically revert any switch that loses connectivity
+						Manage entire NixOS fleets from a single declarative configuration. Install or remove software, lock down firewall rules and SSH, pin exact OS versions, preview every change before it ships, and roll back the whole operating system atomically if anything breaks
 					</p>
 				</div>
 
@@ -182,8 +183,13 @@
 							</div>
 						</div>
 
-						<div class="flex min-h-[144px] flex-col justify-between gap-4 p-4 sm:h-[144px]">
-							<p class="text-xs leading-relaxed text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
+						<div class="flex min-h-[152px] flex-col justify-between gap-4 p-4 sm:h-[152px]">
+							<div>
+								<p class="text-xs leading-relaxed text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
+								{#if heroCommands[activeCmd].subnote}
+									<p class="mt-1 font-mono text-[11px] text-[#7d8794]">{heroCommands[activeCmd].subnote}</p>
+								{/if}
+							</div>
 
 							<div class="flex items-center gap-2">
 								<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-xs text-[#7ebae4]">{heroCommands[activeCmd].cmd}</pre>
@@ -338,10 +344,7 @@
 
 				<div class="grid items-start border-t border-b border-[#22262d] lg:grid-cols-[0.9fr_1.1fr]">
 					<div class="space-y-5 py-6 lg:border-r lg:border-[#22262d] lg:pr-10">
-						<div class="space-y-1">
-							<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Self-Hosted</h3>
-							<p class="text-xs text-[#7d8794]">Single Rust binary on your own hardware, unlimited nodes</p>
-						</div>
+						<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Self-Hosted</h3>
 
 						<ul class="divide-y divide-[#22262d] border-t border-b border-[#22262d] text-xs text-[#bcc4ce]">
 							<li class="py-2.5">Web console, REST/WebSocket API, and SQLite WAL state</li>
@@ -363,12 +366,9 @@
 
 					<div class="space-y-5 border-t border-[#22262d] py-6 lg:border-t-0 lg:pl-10">
 						<div class="space-y-1">
-							<div class="flex flex-wrap items-baseline gap-2.5">
-								<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Deskix Cloud</h3>
-								<span class="font-mono text-[11px] text-[#7d8794]">$8 / node / mo</span>
-							</div>
+							<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Deskix Cloud</h3>
 							<p class="text-xs text-[#7d8794]">
-								Planned managed control plane, private binary cache, and remote builders. Not launched yet
+								Skip server maintenance and start managing your fleet in minutes. Always-on control plane, fast cloud builds, private caching, and managed security out of the box
 							</p>
 						</div>
 

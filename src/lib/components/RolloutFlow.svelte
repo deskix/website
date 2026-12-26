@@ -33,17 +33,17 @@
 	const healthyLog = [
 		'deploy: verified Ed25519 closure signature against pinned signing_pub',
 		'cache:  nix copy --option require-sigs true -> /nix/store/q8m4x2-deskix',
-		'switch: switch-to-configuration test (sleep inhibitor active, 60s window)',
+		'switch: temporary test activation (sleep blocked, 60s window)',
 		'health: GET /api/health -> 200 OK (elapsed 4s)',
-		'boot:   promoted /nix/store/q8m4x2-deskix and sent HealthAck'
+		'boot:   saved /nix/store/q8m4x2-deskix as boot default'
 	];
 
 	const rollbackLog = [
 		'deploy: verified Ed25519 closure signature against pinned signing_pub',
 		'cache:  nix copy --option require-sigs true -> /nix/store/b9d2f1-deskix',
-		'switch: switch-to-configuration test (sleep inhibitor active, 60s window)',
+		'switch: temporary test activation (sleep blocked, 60s window)',
 		'health: connection timeout after 60s (outbound traffic blocked)',
-		'revert: restored /nix/store/q8m4x2-deskix and queued RollbackAlert'
+		'revert: restored /nix/store/q8m4x2-deskix and reported rollback'
 	];
 
 	const activeStages = $derived(mode === 'healthy' ? healthyStages : rollbackStages);
@@ -145,10 +145,10 @@
 					Why a bad firewall rule CANNOT lock you out
 				</p>
 				<p>
-					Every switch activates under <code class="font-mono text-[#7ebae4]">switch-to-configuration test</code>, leaving the boot entry untouched. Deskix writes <code class="font-mono text-[#bcc4ce]">probation.json</code>, holds a systemd sleep inhibitor, and starts a 60-second countdown
+					Every update starts in temporary test mode, leaving the boot menu untouched. Deskix keeps the machine awake during the switch and starts a 60-second health check countdown
 				</p>
 				<p>
-					Only an authenticated <code class="font-mono text-[#bcc4ce]">HealthAck</code> promotes the generation to boot. If the network drops or a unit fails, the previous generation restores automatically and queues a <code class="font-mono text-[#bcc4ce]">RollbackAlert</code>
+					Only after the machine checks back in with the server is the update saved as the permanent boot default. If the network drops or a service fails to start, Deskix restores the previous system automatically and logs the rollback
 				</p>
 			</div>
 
