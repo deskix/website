@@ -1,8 +1,8 @@
 # Deskix
 
-Declarative Linux workstation management with automatic rollbacks, RAM-only secrets, and built-in caching.
+Linux workstation management at your fingertips
 
-Powered by NixOS.
+Powered by NixOS
 
 ## Try it out
 

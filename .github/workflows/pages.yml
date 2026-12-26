@@ -120,8 +120,8 @@ jobs:
                   <h1>Deskix</h1>
                 </header>
                 <div class="content">
-                  <p>Declarative Linux workstation management with automatic rollbacks, RAM-only secrets, and built-in caching.</p>
-                  <p class="sub">Powered by NixOS.</p>
+                  <p>Linux workstation management at your fingertips</p>
+                  <p class="sub">Powered by NixOS</p>
                   <pre>nix run github:deskix/deskix#sandbox</pre>
                 </div>
                 <footer>
