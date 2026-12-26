@@ -1,6 +1,6 @@
 # Deskix
 
-Linux workstation management at your fingertips
+Total control over Linux fleets, at your fingertips
 
 Powered by NixOS
 

@@ -120,7 +120,7 @@ jobs:
                   <h1>Deskix</h1>
                 </header>
                 <div class="content">
-                  <p>Linux workstation management at your fingertips</p>
+                  <p>Total control over Linux fleets, at your fingertips</p>
                   <p class="sub">Powered by NixOS</p>
                   <pre>nix run github:deskix/deskix#sandbox</pre>
                 </div>
