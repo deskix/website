@@ -69,12 +69,12 @@
 </script>
 
 <div
-	class="instrument-frame rounded-[3px] border border-[#22262d] bg-[#15181c] {mode === 'healthy'
+	class="instrument-frame min-w-0 rounded-[3px] border border-[#22262d] bg-[#15181c] {mode === 'healthy'
 		? 'instrument-active'
 		: ''}"
 >
 	<div class="overflow-hidden rounded-[2px]">
-		<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#22262d] bg-[#101215] px-4 py-2.5">
+		<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#22262d] bg-[#101215] px-3.5 py-2.5 sm:px-4">
 			<div class="flex items-center gap-2 text-xs font-medium text-[#edf1f5]">
 				{#if mode === 'healthy'}
 					<ShieldCheckIcon size={14} class="text-[#34b87a]" />
@@ -140,7 +140,7 @@
 
 		<!-- Explanation + recessed activation log well -->
 		<div class="grid divide-y divide-[#22262d] lg:grid-cols-[0.38fr_0.62fr] lg:divide-x lg:divide-y-0">
-			<div class="space-y-2.5 bg-[#101215] p-5 text-xs leading-relaxed text-[#7d8794]">
+			<div class="min-w-0 space-y-2.5 bg-[#101215] p-4 text-xs leading-relaxed text-[#7d8794] sm:p-5">
 				<p class="font-medium text-[#edf1f5]">
 					Why a bad firewall rule CANNOT lock you out
 				</p>
@@ -152,7 +152,7 @@
 				</p>
 			</div>
 
-			<div class="overflow-x-auto bg-[#060708] p-5 font-mono text-[11px] leading-[1.7]">
+			<div class="min-w-0 overflow-x-auto bg-[#060708] p-4 font-mono text-[11px] leading-[1.7] sm:p-5">
 				{#each activeLog as line (line)}
 					<div
 						class="whitespace-pre {line.startsWith('revert:')

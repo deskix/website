@@ -60,46 +60,34 @@
 
 .instrument-frame {
 	position: relative;
-	--instrument-tick: #394250;
-}
-
-.instrument-frame.instrument-active {
-	--instrument-tick: #7ebae4;
-}
-
-.instrument-frame::before,
-.instrument-frame::after {
-	content: '';
-	position: absolute;
-	left: -1px;
-	right: -1px;
-	height: 6px;
-	pointer-events: none;
-	z-index: 10;
 }
 
 .instrument-frame::before {
-	top: -1px;
-	border-top: 1px solid var(--instrument-tick);
-	border-left: 1px solid var(--instrument-tick);
-	border-right: 1px solid var(--instrument-tick);
-	clip-path: polygon(
-		0 0, 6px 0, 6px 100%,
-		calc(100% - 6px) 100%, calc(100% - 6px) 0,
-		100% 0, 100% 100%, 0 100%
-	);
+	content: '';
+	position: absolute;
+	inset: -1px;
+	pointer-events: none;
+	z-index: 10;
+	background-repeat: no-repeat;
+	background-size: 7px 7px;
+	background-position:
+		left top,
+		right top,
+		left bottom,
+		right bottom;
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%23394250' d='M0 0h7v1H1v6H0z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%23394250' d='M0 0h7v7H6V1H0z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%23394250' d='M0 0h1v6h6v1H0z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%23394250' d='M6 0h1v7H0V6h6z'/%3E%3C/svg%3E");
 }
 
-.instrument-frame::after {
-	bottom: -1px;
-	border-bottom: 1px solid var(--instrument-tick);
-	border-left: 1px solid var(--instrument-tick);
-	border-right: 1px solid var(--instrument-tick);
-	clip-path: polygon(
-		0 100%, 6px 100%, 6px 0,
-		calc(100% - 6px) 0, calc(100% - 6px) 100%,
-		100% 100%, 100% 0, 0 0
-	);
+.instrument-frame.instrument-active::before {
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%237ebae4' d='M0 0h7v1H1v6H0z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%237ebae4' d='M0 0h7v7H6V1H0z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%237ebae4' d='M0 0h1v6h6v1H0z'/%3E%3C/svg%3E"),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Cpath fill='%237ebae4' d='M6 0h1v7H0V6h6z'/%3E%3C/svg%3E");
 }
 
 * {

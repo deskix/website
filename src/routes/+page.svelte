@@ -2,7 +2,6 @@
 	import ArrowSquareOutIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
-	import TerminalIcon from 'phosphor-svelte/lib/TerminalIcon';
 	import CircuitBg from '#lib/components/CircuitBg.svelte';
 	import DeskixMark from '#lib/components/DeskixMark.svelte';
 	import RolloutFlow from '#lib/components/RolloutFlow.svelte';
@@ -11,12 +10,11 @@
 
 	type CmdKey = 'sandbox' | 'server' | 'bind';
 
-	const heroCommands: Record<CmdKey, { label: string; cmd: string; note: string; subnote?: string }> = {
+	const heroCommands: Record<CmdKey, { label: string; cmd: string; note: string }> = {
 		sandbox: {
 			label: 'Sandbox',
 			cmd: 'nix run github:deskix/deskix#sandbox',
-			note: 'Spin up a local demo with a control server and 2 test VMs so you can try Deskix right away',
-			subnote: 'Login: admin / deskix-demo, pass -- --reset to start fresh'
+			note: 'Spin up a local demo with a control server and 2 test VMs so you can try Deskix right away'
 		},
 		server: {
 			label: 'Server',
@@ -99,8 +97,8 @@
 
 <div class="min-h-screen bg-[#090a0c] text-[#edf1f5]">
 	<header class="sticky top-0 z-40 border-b border-[#22262d] bg-[#101215]">
-		<div class="mx-auto flex h-[44px] max-w-[1180px] items-center justify-between gap-4 px-5">
-			<div class="flex items-center gap-2.5">
+		<div class="mx-auto flex h-[44px] max-w-[1180px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
+			<div class="flex shrink-0 items-center gap-2.5">
 				<a href="/" class="flex items-center gap-2 font-sans text-[15px] font-semibold tracking-tight text-[#edf1f5]">
 					<DeskixMark size={18} />
 					<span>Deskix</span>
@@ -114,7 +112,7 @@
 				<a href="#cloud" class="hover:text-[#edf1f5]">Cloud</a>
 			</nav>
 
-			<div class="flex items-center gap-2">
+			<div class="flex shrink-0 items-center gap-2">
 				<a
 					href={GITHUB_URL}
 					class="inline-flex h-7 items-center gap-1 rounded-[2px] border border-[#323944] bg-[#15181c] px-2.5 text-xs font-medium text-[#edf1f5] hover:border-[#475160] hover:bg-[#1b1f25]"
@@ -135,9 +133,9 @@
 	<main class="relative overflow-x-clip bg-[#090a0c]">
 		<CircuitBg class="opacity-[0.045]" />
 
-		<div class="relative z-10 mx-auto max-w-[1180px] px-5">
+		<div class="relative z-10 mx-auto max-w-[1180px] px-4 sm:px-5">
 			<!-- Hero -->
-			<section class="flex min-h-[calc(100vh-45px)] items-center py-12">
+			<section class="flex min-h-[calc(100svh-45px)] items-center py-10 sm:py-12">
 				<div class="grid w-full items-center gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
 				<div class="min-w-0 space-y-3.5">
 					<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
@@ -156,17 +154,14 @@
 						<span class="block">at your fingertips</span>
 					</h1>
 					<p class="max-w-[54ch] text-sm leading-relaxed text-[#bcc4ce]">
-						Manage entire NixOS fleets from a single declarative configuration. Install or remove software, lock down firewall rules and SSH, pin exact OS versions, preview every change before it ships, and roll back the whole operating system atomically if anything breaks
+						Manage entire Linux fleets from a single declarative configuration. Install or remove software, lock down firewall rules and SSH, pin exact OS versions, preview every change before it ships, and roll back the whole operating system atomically if anything breaks
 					</p>
 				</div>
 
 				<div class="instrument-frame instrument-active min-w-0 rounded-[3px] border border-[#323944] bg-[#15181c]">
 					<div class="overflow-hidden rounded-[2px]">
 						<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22262d] bg-[#101215] px-4 py-2.5">
-							<div class="flex items-center gap-2">
-								<TerminalIcon size={13} class="text-[#7ebae4]" />
-								<span class="font-sans text-xs font-semibold text-[#edf1f5]">Quickstart</span>
-							</div>
+							<span class="font-sans text-xs font-semibold text-[#edf1f5]">Try it now</span>
 
 							<div class="flex items-center gap-0.5 rounded-[2px] border border-[#22262d] bg-[#060708] p-0.5 text-[11px]">
 								{#each Object.entries(heroCommands) as [key, item] (key)}
@@ -183,13 +178,8 @@
 							</div>
 						</div>
 
-						<div class="flex min-h-[152px] flex-col justify-between gap-4 p-4 sm:h-[152px]">
-							<div>
-								<p class="text-xs leading-relaxed text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
-								{#if heroCommands[activeCmd].subnote}
-									<p class="mt-1 font-mono text-[11px] text-[#7d8794]">{heroCommands[activeCmd].subnote}</p>
-								{/if}
-							</div>
+						<div class="flex h-[168px] flex-col justify-between gap-4 p-4 sm:h-[148px]">
+							<p class="text-xs leading-relaxed text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
 
 							<div class="flex items-center gap-2">
 								<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-xs text-[#7ebae4]">{heroCommands[activeCmd].cmd}</pre>
@@ -213,7 +203,7 @@
 				</div>
 			</section>
 
-			<div class="space-y-20 pt-12 pb-16 sm:pt-16 sm:pb-20">
+			<div class="space-y-16 pt-10 pb-14 sm:space-y-20 sm:pt-16 sm:pb-20">
 			<!-- Section A: Unbrickable by design -->
 			<section id="rollbacks" class="scroll-mt-16 space-y-4">
 				<div class="flex flex-wrap items-end justify-between gap-2">
@@ -227,7 +217,7 @@
 
 			<!-- Section B: Asymmetric Architecture Spec Sheet -->
 			<section id="architecture" class="scroll-mt-16 grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-start lg:gap-12">
-				<div class="space-y-3">
+				<div class="min-w-0 space-y-3">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Zero-trust architecture
 					</h2>
@@ -239,7 +229,7 @@
 					</p>
 				</div>
 
-				<dl class="divide-y divide-[#22262d] border-t border-b border-[#22262d]">
+				<dl class="min-w-0 divide-y divide-[#22262d] border-t border-b border-[#22262d]">
 					{#each specRows as row (row.name)}
 						<div class="grid gap-1.5 py-3.5 sm:grid-cols-[180px_1fr] sm:gap-6">
 							<dt class="font-mono text-xs font-medium text-[#edf1f5]">{row.name}</dt>
@@ -258,7 +248,7 @@
 				</div>
 
 				<div class="grid items-start gap-6 md:grid-cols-2">
-					<div class="overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
+					<div class="min-w-0 overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
 						<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-4 py-2">
 							<span class="font-mono text-xs text-[#edf1f5]">Server configuration</span>
 							<button
@@ -275,7 +265,7 @@
 								{/if}
 							</button>
 						</div>
-						<pre class="overflow-x-auto bg-[#060708] p-4 font-mono text-xs leading-[1.65] text-[#bcc4ce]"><span class="text-[#edf1f5]">{'{'}</span>
+						<pre class="overflow-x-auto bg-[#060708] p-3.5 font-mono text-xs leading-[1.65] text-[#bcc4ce] sm:p-4"><span class="text-[#edf1f5]">{'{'}</span>
   <span class="text-[#7ebae4]">imports</span> = [ deskix.nixosModules.default ];
 
   <span class="text-[#7ebae4]">services.deskix.server</span> = {'{'}
@@ -286,8 +276,8 @@
 <span class="text-[#edf1f5]">{'}'}</span></pre>
 					</div>
 
-					<div class="space-y-4">
-						<div class="overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
+					<div class="min-w-0 space-y-4">
+						<div class="min-w-0 overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
 							<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-4 py-2">
 								<span class="font-mono text-xs text-[#edf1f5]">Node configuration</span>
 								<button
@@ -304,14 +294,14 @@
 									{/if}
 								</button>
 							</div>
-							<pre class="overflow-x-auto bg-[#060708] p-4 font-mono text-xs leading-[1.65] text-[#bcc4ce]"><span class="text-[#edf1f5]">{'{'}</span>
+							<pre class="overflow-x-auto bg-[#060708] p-3.5 font-mono text-xs leading-[1.65] text-[#bcc4ce] sm:p-4"><span class="text-[#edf1f5]">{'{'}</span>
   <span class="text-[#7ebae4]">imports</span> = [ deskix.nixosModules.default ];
 
   <span class="text-[#7ebae4]">services.deskix.node.enable</span> = <span class="text-[#34b87a]">true</span>;
 <span class="text-[#edf1f5]">{'}'}</span></pre>
 						</div>
 
-						<div class="overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
+						<div class="min-w-0 overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
 							<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-4 py-2">
 								<span class="font-mono text-xs text-[#edf1f5]">Bind node to server</span>
 								<button
@@ -328,7 +318,7 @@
 									{/if}
 								</button>
 							</div>
-							<pre class="overflow-x-auto bg-[#060708] px-4 py-3 font-mono text-xs text-[#7ebae4]">{bindSnippet}</pre>
+							<pre class="overflow-x-auto bg-[#060708] px-3.5 py-2.5 font-mono text-xs text-[#7ebae4] sm:px-4 sm:py-3">{bindSnippet}</pre>
 						</div>
 					</div>
 				</div>
@@ -343,7 +333,7 @@
 				</div>
 
 				<div class="grid items-start border-t border-b border-[#22262d] lg:grid-cols-[0.9fr_1.1fr]">
-					<div class="space-y-5 py-6 lg:border-r lg:border-[#22262d] lg:pr-10">
+					<div class="min-w-0 space-y-5 py-6 lg:border-r lg:border-[#22262d] lg:pr-10">
 						<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Self-Hosted</h3>
 
 						<ul class="divide-y divide-[#22262d] border-t border-b border-[#22262d] text-xs text-[#bcc4ce]">
@@ -364,7 +354,7 @@
 						</div>
 					</div>
 
-					<div class="space-y-5 border-t border-[#22262d] py-6 lg:border-t-0 lg:pl-10">
+					<div class="min-w-0 space-y-5 border-t border-[#22262d] py-6 lg:border-t-0 lg:pl-10">
 						<div class="space-y-1">
 							<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Deskix Cloud</h3>
 							<p class="text-xs text-[#7d8794]">
@@ -381,7 +371,7 @@
 	</main>
 
 	<footer class="border-t border-[#22262d] bg-[#101215]">
-		<div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-5 py-5 text-xs text-[#7d8794]">
+		<div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#7d8794] sm:px-5">
 			<div class="flex items-center gap-3">
 				<span class="flex items-center gap-2 font-semibold text-[#edf1f5]">
 					<DeskixMark size={16} />
