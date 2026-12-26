@@ -4,7 +4,6 @@
 	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
 	import TerminalIcon from 'phosphor-svelte/lib/TerminalIcon';
 	import CircuitBg from '#lib/components/CircuitBg.svelte';
-	import ConsolePreview from '#lib/components/ConsolePreview.svelte';
 	import DeskixMark from '#lib/components/DeskixMark.svelte';
 	import RolloutFlow from '#lib/components/RolloutFlow.svelte';
 	import WaitlistForm from '#lib/components/WaitlistForm.svelte';
@@ -12,21 +11,66 @@
 
 	type CmdKey = 'sandbox' | 'server' | 'bind';
 
-	const heroCommands: Record<CmdKey, { label: string; cmd: string; note: string }> = {
+	const heroCommands: Record<
+		CmdKey,
+		{ label: string; cmd: string; note: string; details: Array<{ label: string; value: string }> }
+	> = {
 		sandbox: {
 			label: 'Sandbox',
 			cmd: 'nix run github:deskix/deskix#sandbox',
-			note: 'Starts the server plus 2 headless NixOS VMs (login: admin / deskix-demo)'
+			note: 'Starts the server plus 2 headless NixOS VMs (login: admin / deskix-demo)',
+			details: [
+				{
+					label: 'Control plane',
+					value: 'Runs the server and embedded web UI on http://localhost:8080'
+				},
+				{
+					label: 'Virtual nodes',
+					value: 'Boots ws-1 and ws-2 (1280 MiB RAM each) and auto-submits bind requests'
+				},
+				{
+					label: 'Clean reset',
+					value: 'Pass -- --reset to wipe .deskix-sandbox/ and start fresh'
+				}
+			]
 		},
 		server: {
 			label: 'Server',
 			cmd: 'nix run github:deskix/deskix -- serve',
-			note: 'Launches the control plane and embedded web UI on http://localhost:8080'
+			note: 'Launches the control plane and embedded web UI on http://localhost:8080',
+			details: [
+				{
+					label: 'Single binary',
+					value: 'Serves the web UI, REST/WebSocket API, and SQLite state from one process'
+				},
+				{
+					label: 'Binary cache',
+					value: 'Exposes authenticated /cache/* with Ed25519 closure and .narinfo signing'
+				},
+				{
+					label: 'First-run setup',
+					value: 'Prompts you to create an Argon2id admin account on first visit'
+				}
+			]
 		},
 		bind: {
 			label: 'Bind',
 			cmd: 'nix run github:deskix/deskix#deskix-node -- bind http://10.0.2.2:8080',
-			note: 'Generates an Ed25519 keypair and prints a 6-digit approval code'
+			note: 'Generates an Ed25519 keypair and prints a 6-digit approval code',
+			details: [
+				{
+					label: 'Zero passwords',
+					value: 'Creates a root-only node.key (0600) with no fleet-wide SSH keys'
+				},
+				{
+					label: 'Operator approval',
+					value: 'Verify the 6-digit code in the console and assign the host to a group'
+				},
+				{
+					label: 'Hardware capture',
+					value: 'Reads hardware configuration automatically and starts the node service'
+				}
+			]
 		}
 	};
 
@@ -137,30 +181,35 @@
 
 		<div class="relative z-10 mx-auto max-w-[1180px] space-y-20 px-5 py-12 sm:py-16">
 			<!-- Hero -->
-			<section class="grid items-start gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-12">
-				<div class="space-y-6">
-					<div class="space-y-3.5">
-						<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
-							<span class="text-[#edf1f5]">POWERED BY</span>
-							<span class="text-[#7ebae4]"> NIXOS</span>
-						</div>
-						<h1 class="font-sans text-3xl leading-[1.12] font-semibold tracking-tight text-[#edf1f5] sm:text-[40px]">
-							<span class="block">Total control over Linux fleets,</span>
-							<span class="block">at your fingertips</span>
-						</h1>
-						<p class="max-w-[54ch] text-sm leading-relaxed text-[#bcc4ce]">
-							Open-source control plane for NixOS workstations and endpoints. Push signed closures over pull-only WebSockets, deliver secrets straight to RAM, and automatically revert any switch that loses connectivity
-						</p>
+			<section class="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+				<div class="space-y-3.5">
+					<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
+						<span class="text-[#edf1f5]">POWERED BY</span>
+						<span class="text-[#7ebae4]"> NIXOS</span>
 					</div>
+					<h1 class="font-sans text-3xl leading-[1.12] font-semibold tracking-tight text-[#edf1f5] sm:text-[40px]">
+						<span class="block">Total control over Linux fleets,</span>
+						<span class="block">at your fingertips</span>
+					</h1>
+					<p class="max-w-[54ch] text-sm leading-relaxed text-[#bcc4ce]">
+						Open-source control plane for NixOS workstations and endpoints. Push signed closures over pull-only WebSockets, deliver secrets straight to RAM, and automatically revert any switch that loses connectivity
+					</p>
+				</div>
 
-					<div class="overflow-hidden rounded-[3px] border border-[#323944] bg-[#15181c]">
-						<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-3 py-1.5">
-							<div class="flex items-center gap-0.5">
+				<div class="instrument-frame instrument-active rounded-[3px] border border-[#323944] bg-[#15181c]">
+					<div class="overflow-hidden rounded-[2px]">
+						<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22262d] bg-[#101215] px-4 py-2.5">
+							<div class="flex items-center gap-2">
+								<TerminalIcon size={13} class="text-[#7ebae4]" />
+								<span class="font-sans text-xs font-semibold text-[#edf1f5]">Quickstart</span>
+							</div>
+
+							<div class="flex items-center gap-0.5 rounded-[2px] border border-[#22262d] bg-[#060708] p-0.5 text-[11px]">
 								{#each Object.entries(heroCommands) as [key, item] (key)}
 									<button
 										type="button"
 										onclick={() => (activeCmd = key as CmdKey)}
-										class="cursor-pointer rounded-[2px] border px-2 py-1 text-xs font-medium {activeCmd === key
+										class="cursor-pointer rounded-[2px] border px-2 py-0.5 font-medium {activeCmd === key
 											? 'border-[#26466d] bg-[#101b29] text-[#7ebae4]'
 											: 'border-transparent text-[#7d8794] hover:text-[#edf1f5]'}"
 									>
@@ -168,32 +217,40 @@
 									</button>
 								{/each}
 							</div>
-							<TerminalIcon size={13} class="text-[#515a66]" />
 						</div>
 
-						<div class="space-y-2.5 p-3.5">
-							<div class="flex items-center gap-2">
-								<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-xs text-[#7ebae4]">{heroCommands[activeCmd].cmd}</pre>
-								<button
-									type="button"
-									onclick={() => copyText(heroCommands[activeCmd].cmd, `hero-${activeCmd}`)}
-									class="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#323944] bg-[#15181c] px-3 text-xs font-medium text-[#edf1f5] hover:border-[#475160] hover:bg-[#1b1f25]"
-								>
-									{#if copiedKey === `hero-${activeCmd}`}
-										<CheckIcon size={13} class="text-[#34b87a]" />
-										<span>Copied</span>
-									{:else}
-										<CopyIcon size={13} />
-										<span>Copy</span>
-									{/if}
-								</button>
+						<div class="space-y-4 p-4">
+							<div class="space-y-2.5">
+								<div class="flex items-center gap-2">
+									<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-xs text-[#7ebae4]">{heroCommands[activeCmd].cmd}</pre>
+									<button
+										type="button"
+										onclick={() => copyText(heroCommands[activeCmd].cmd, `hero-${activeCmd}`)}
+										class="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#323944] bg-[#15181c] px-3 text-xs font-medium text-[#edf1f5] hover:border-[#475160] hover:bg-[#1b1f25]"
+									>
+										{#if copiedKey === `hero-${activeCmd}`}
+											<CheckIcon size={13} class="text-[#34b87a]" />
+											<span>Copied</span>
+										{:else}
+											<CopyIcon size={13} />
+											<span>Copy</span>
+										{/if}
+									</button>
+								</div>
+								<p class="text-xs text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
 							</div>
-							<div class="text-xs text-[#7d8794]">{heroCommands[activeCmd].note}</div>
+
+							<dl class="divide-y divide-[#22262d] border-t border-[#22262d] text-xs">
+								{#each heroCommands[activeCmd].details as row (row.label)}
+									<div class="grid gap-1 py-2.5 sm:grid-cols-[124px_1fr] sm:gap-4">
+										<dt class="font-mono text-[11px] font-medium text-[#7ebae4]">{row.label}</dt>
+										<dd class="text-xs leading-relaxed text-[#7d8794]">{row.value}</dd>
+									</div>
+								{/each}
+							</dl>
 						</div>
 					</div>
 				</div>
-
-				<ConsolePreview />
 			</section>
 
 			<!-- Section A: 60-Second Dead-Man's-Switch -->
