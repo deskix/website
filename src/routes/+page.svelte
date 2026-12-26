@@ -220,7 +220,7 @@
 			<section id="architecture" class="grid gap-8 lg:grid-cols-[0.4fr_0.6fr] lg:items-start lg:gap-12">
 				<div class="space-y-3">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
-						Zero-trust pull architecture
+						Zero-trust architecture
 					</h2>
 					<p class="text-sm leading-relaxed text-[#7d8794]">
 						Conventional MDMs push changes over fleet-wide root SSH keys and mix secrets into world-readable configs. Deskix inverts the trust boundary
@@ -251,7 +251,7 @@
 				<div class="grid items-start gap-6 md:grid-cols-2">
 					<div class="overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
 						<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-4 py-2">
-							<span class="font-mono text-xs text-[#edf1f5]">Control plane</span>
+							<span class="font-mono text-xs text-[#edf1f5]">Server configuration</span>
 							<button
 								type="button"
 								onclick={() => copyText(serverSnippet, 'mod-server')}
@@ -280,7 +280,7 @@
 					<div class="space-y-4">
 						<div class="overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
 							<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-4 py-2">
-								<span class="font-mono text-xs text-[#edf1f5]">Endpoint node</span>
+								<span class="font-mono text-xs text-[#edf1f5]">Node configuration</span>
 								<button
 									type="button"
 									onclick={() => copyText(nodeSnippet, 'mod-node')}
@@ -304,7 +304,7 @@
 
 						<div class="overflow-hidden rounded-[3px] border border-[#22262d] bg-[#15181c]">
 							<div class="flex items-center justify-between border-b border-[#22262d] bg-[#101215] px-4 py-2">
-								<span class="font-mono text-xs text-[#edf1f5]">Bind endpoint</span>
+								<span class="font-mono text-xs text-[#edf1f5]">Bind node to server</span>
 								<button
 									type="button"
 									onclick={() => copyText(bindSnippet, 'mod-bind')}
@@ -347,23 +347,6 @@
 							<li class="py-2.5">Argon2id admin auth, key revocation, and audit ledger</li>
 						</ul>
 
-						<div class="flex items-center gap-2">
-							<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-[11px] text-[#7ebae4]">nix run github:deskix/deskix#sandbox</pre>
-							<button
-								type="button"
-								onclick={() => copyText('nix run github:deskix/deskix#sandbox', 'cloud-sandbox')}
-								class="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#323944] bg-[#15181c] px-2.5 text-xs text-[#edf1f5] hover:bg-[#1b1f25]"
-							>
-								{#if copiedKey === 'cloud-sandbox'}
-									<CheckIcon size={12} class="text-[#34b87a]" />
-									<span>Copied</span>
-								{:else}
-									<CopyIcon size={12} />
-									<span>Copy</span>
-								{/if}
-							</button>
-						</div>
-
 						<div class="flex flex-wrap items-center gap-2">
 							<a
 								href={GITHUB_URL}
@@ -379,7 +362,7 @@
 						<div class="space-y-1">
 							<div class="flex flex-wrap items-baseline gap-2.5">
 								<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Deskix Cloud</h3>
-								<span class="font-mono text-[11px] text-[#7d8794]">$8 / node / mo / early access</span>
+								<span class="font-mono text-[11px] text-[#7d8794]">$8 / node / mo</span>
 							</div>
 							<p class="text-xs text-[#7d8794]">
 								Planned managed control plane, private binary cache, and remote builders. Not launched yet

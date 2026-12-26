@@ -78,7 +78,7 @@
 			<div class="flex items-center gap-2 text-xs font-medium text-[#edf1f5]">
 				{#if mode === 'healthy'}
 					<ShieldCheckIcon size={14} class="text-[#34b87a]" />
-					<span>Atomic activation pipeline</span>
+					<span>Atomic activation</span>
 				{:else}
 					<ArrowCounterClockwiseIcon size={14} class="text-[#e05858]" />
 					<span>Dead-Man's-Switch auto-revert</span>
@@ -118,17 +118,8 @@
 					</svg>
 				{/if}
 				<div class="min-w-0 flex-1 rounded-[2px] border px-3 py-2.5 {stageCardClass(stage.state)}">
-					<div class="flex items-center justify-between gap-2">
-						<span class="font-mono text-[11px] font-semibold {stageTextClass(stage.state)}">
-							{stage.name}
-						</span>
-						<span
-							class="h-1.5 w-1.5 shrink-0 rounded-full {stage.state === 'err'
-								? 'bg-[#e05858]'
-								: stage.state === 'warn'
-									? 'bg-[#e0a038]'
-									: 'bg-[#34b87a]'}"
-						></span>
+					<div class="font-mono text-[11px] font-semibold {stageTextClass(stage.state)}">
+						{stage.name}
 					</div>
 					<div class="mt-1 text-[11px] leading-snug text-[#bcc4ce]">{stage.detail}</div>
 				</div>
