@@ -61,6 +61,7 @@
 					'Content-Type': 'application/json'
 				},
 				body: JSON.stringify({
+					_subject: 'Deskix Cloud Waitlist',
 					email: cleanEmail,
 					node_count: nodeCount,
 					fleet_type: selectedKinds.join(', '),
@@ -68,7 +69,18 @@
 				})
 			});
 			if (!res.ok) {
-				throw new Error('Could not submit request. Please try again or email hello@deskix.dev.');
+				let message = 'Could not submit request. Please try again or email hello@deskix.dev.';
+				try {
+					const payload = (await res.json()) as { errors?: Array<{ message?: string }> };
+					const detail = payload.errors
+						?.map((item) => item.message)
+						.filter(Boolean)
+						.join(', ');
+					if (detail) message = detail;
+				} catch {
+					// keep default error message
+				}
+				throw new Error(message);
 			}
 			submitted = 'api';
 		} catch (err) {
@@ -142,7 +154,15 @@
 		</div>
 	</div>
 {:else}
-	<form class="space-y-4" onsubmit={handleSubmit}>
+	<form
+		action={WAITLIST_ENDPOINT || undefined}
+		method="POST"
+		class="space-y-4"
+		onsubmit={handleSubmit}
+	>
+		<input type="hidden" name="_subject" value="Deskix Cloud Waitlist" />
+		<input type="hidden" name="node_count" value={nodeCount} />
+		<input type="hidden" name="fleet_type" value={selectedKinds.join(', ')} />
 		<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" bind:value={gotcha} class="hidden" aria-hidden="true" />
 
 		{#if errorMsg}
