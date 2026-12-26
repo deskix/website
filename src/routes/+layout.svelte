@@ -6,10 +6,10 @@
 </script>
 
 <svelte:head>
-	<title>Deskix - Total control over Linux fleets, at your fingertips</title>
+	<title>Deskix - Declarative Linux fleet management that cannot brick itself</title>
 	<meta
 		name="description"
-		content="Total control over Linux fleets, at your fingertips. Powered by NixOS. Automatic rollbacks, RAM-only secrets, built-in binary cache, and zero root SSH keys."
+		content="Declarative Linux fleet management that cannot brick itself. Powered by NixOS. 60s automatic rollback, RAM-only tmpfs secrets, built-in binary cache, and zero fleet SSH keys."
 	/>
 </svelte:head>
 
