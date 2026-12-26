@@ -11,66 +11,21 @@
 
 	type CmdKey = 'sandbox' | 'server' | 'bind';
 
-	const heroCommands: Record<
-		CmdKey,
-		{ label: string; cmd: string; note: string; details: Array<{ label: string; value: string }> }
-	> = {
+	const heroCommands: Record<CmdKey, { label: string; cmd: string; note: string }> = {
 		sandbox: {
 			label: 'Sandbox',
 			cmd: 'nix run github:deskix/deskix#sandbox',
-			note: 'Starts the server plus 2 headless NixOS VMs (login: admin / deskix-demo)',
-			details: [
-				{
-					label: 'Control plane',
-					value: 'Runs the server and embedded web UI on http://localhost:8080'
-				},
-				{
-					label: 'Virtual nodes',
-					value: 'Boots ws-1 and ws-2 (1280 MiB RAM each) and auto-submits bind requests'
-				},
-				{
-					label: 'Clean reset',
-					value: 'Pass -- --reset to wipe .deskix-sandbox/ and start fresh'
-				}
-			]
+			note: 'Spin up a local demo with a control server and 2 test VMs so you can try Deskix right away (login: admin / deskix-demo, pass -- --reset to start fresh)'
 		},
 		server: {
 			label: 'Server',
 			cmd: 'nix run github:deskix/deskix -- serve',
-			note: 'Launches the control plane and embedded web UI on http://localhost:8080',
-			details: [
-				{
-					label: 'Single binary',
-					value: 'Serves the web UI, REST/WebSocket API, and SQLite state from one process'
-				},
-				{
-					label: 'Binary cache',
-					value: 'Exposes authenticated /cache/* with Ed25519 closure and .narinfo signing'
-				},
-				{
-					label: 'First-run setup',
-					value: 'Prompts you to create an Argon2id admin account on first visit'
-				}
-			]
+			note: 'Start the Deskix control server and open the web console on http://localhost:8080 to manage your machines'
 		},
 		bind: {
 			label: 'Bind',
 			cmd: 'nix run github:deskix/deskix#deskix-node -- bind http://10.0.2.2:8080',
-			note: 'Generates an Ed25519 keypair and prints a 6-digit approval code',
-			details: [
-				{
-					label: 'Zero passwords',
-					value: 'Creates a root-only node.key (0600) with no fleet-wide SSH keys'
-				},
-				{
-					label: 'Operator approval',
-					value: 'Verify the 6-digit code in the console and assign the host to a group'
-				},
-				{
-					label: 'Hardware capture',
-					value: 'Reads hardware configuration automatically and starts the node service'
-				}
-			]
+			note: 'Connect a NixOS machine to your server. It prints a 6-digit code that you approve in the web console'
 		}
 	};
 
@@ -181,14 +136,21 @@
 
 		<div class="relative z-10 mx-auto max-w-[1180px] space-y-20 px-5 py-12 sm:py-16">
 			<!-- Hero -->
-			<section class="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
-				<div class="space-y-3.5">
+			<section class="grid items-center gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
+				<div class="min-w-0 space-y-3.5">
 					<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
 						<span class="text-[#edf1f5]">POWERED BY</span>
-						<span class="text-[#7ebae4]"> NIXOS</span>
+						<a
+							href="https://nixos.org"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="text-[#7ebae4] hover:underline"
+						>
+							NIXOS
+						</a>
 					</div>
-					<h1 class="font-sans text-3xl leading-[1.12] font-semibold tracking-tight text-[#edf1f5] sm:text-[40px]">
-						<span class="block">Total control over Linux fleets,</span>
+					<h1 class="font-sans text-2xl leading-[1.15] font-semibold tracking-tight text-[#edf1f5] sm:text-3xl lg:text-[32px] xl:text-[36px]">
+						<span class="block lg:whitespace-nowrap">Total control over Linux fleets,</span>
 						<span class="block">at your fingertips</span>
 					</h1>
 					<p class="max-w-[54ch] text-sm leading-relaxed text-[#bcc4ce]">
@@ -196,7 +158,7 @@
 					</p>
 				</div>
 
-				<div class="instrument-frame instrument-active rounded-[3px] border border-[#323944] bg-[#15181c]">
+				<div class="instrument-frame instrument-active min-w-0 rounded-[3px] border border-[#323944] bg-[#15181c]">
 					<div class="overflow-hidden rounded-[2px]">
 						<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22262d] bg-[#101215] px-4 py-2.5">
 							<div class="flex items-center gap-2">
@@ -219,35 +181,25 @@
 							</div>
 						</div>
 
-						<div class="space-y-4 p-4">
-							<div class="space-y-2.5">
-								<div class="flex items-center gap-2">
-									<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-xs text-[#7ebae4]">{heroCommands[activeCmd].cmd}</pre>
-									<button
-										type="button"
-										onclick={() => copyText(heroCommands[activeCmd].cmd, `hero-${activeCmd}`)}
-										class="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#323944] bg-[#15181c] px-3 text-xs font-medium text-[#edf1f5] hover:border-[#475160] hover:bg-[#1b1f25]"
-									>
-										{#if copiedKey === `hero-${activeCmd}`}
-											<CheckIcon size={13} class="text-[#34b87a]" />
-											<span>Copied</span>
-										{:else}
-											<CopyIcon size={13} />
-											<span>Copy</span>
-										{/if}
-									</button>
-								</div>
-								<p class="text-xs text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
-							</div>
+						<div class="flex min-h-[144px] flex-col justify-between gap-4 p-4 sm:h-[144px]">
+							<p class="text-xs leading-relaxed text-[#bcc4ce]">{heroCommands[activeCmd].note}</p>
 
-							<dl class="divide-y divide-[#22262d] border-t border-[#22262d] text-xs">
-								{#each heroCommands[activeCmd].details as row (row.label)}
-									<div class="grid gap-1 py-2.5 sm:grid-cols-[124px_1fr] sm:gap-4">
-										<dt class="font-mono text-[11px] font-medium text-[#7ebae4]">{row.label}</dt>
-										<dd class="text-xs leading-relaxed text-[#7d8794]">{row.value}</dd>
-									</div>
-								{/each}
-							</dl>
+							<div class="flex items-center gap-2">
+								<pre class="min-w-0 flex-1 overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] px-3 py-2 font-mono text-xs text-[#7ebae4]">{heroCommands[activeCmd].cmd}</pre>
+								<button
+									type="button"
+									onclick={() => copyText(heroCommands[activeCmd].cmd, `hero-${activeCmd}`)}
+									class="inline-flex h-[34px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[#323944] bg-[#15181c] px-3 text-xs font-medium text-[#edf1f5] hover:border-[#475160] hover:bg-[#1b1f25]"
+								>
+									{#if copiedKey === `hero-${activeCmd}`}
+										<CheckIcon size={13} class="text-[#34b87a]" />
+										<span>Copied</span>
+									{:else}
+										<CopyIcon size={13} />
+										<span>Copy</span>
+									{/if}
+								</button>
+							</div>
 						</div>
 					</div>
 				</div>
