@@ -101,7 +101,7 @@
 		<div class="mx-auto flex h-[44px] max-w-[1180px] items-center justify-between gap-4 px-5">
 			<div class="flex items-center gap-2.5">
 				<a href="/" class="flex items-center gap-2 font-sans text-[15px] font-semibold tracking-tight text-[#edf1f5]">
-					<DeskixMark size={16} class="text-[#7ebae4]" />
+					<DeskixMark size={18} />
 					<span>Deskix</span>
 				</a>
 				<span class="rounded-[2px] border border-[#22262d] bg-[#060708] px-1.5 py-0.5 font-mono text-[10px] text-[#7d8794]">
@@ -432,7 +432,7 @@
 		<div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-5 py-5 text-xs text-[#7d8794]">
 			<div class="flex items-center gap-3">
 				<span class="flex items-center gap-2 font-semibold text-[#edf1f5]">
-					<DeskixMark size={15} class="text-[#7ebae4]" />
+					<DeskixMark size={16} />
 					<span>Deskix</span>
 				</span>
 				<a href={LICENSE_URL} class="hover:text-[#edf1f5]">Apache-2.0</a>
