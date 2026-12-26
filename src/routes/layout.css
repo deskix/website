@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import '@fontsource/ibm-plex-mono/700.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root,
+.dark {
+	color-scheme: dark;
+	--bg: #0b0e13;
+	--rail: #0f131a;
+	--panel: #141923;
+	--well: #080a0e;
+	--border: #202938;
+	--border-strong: #2c394d;
+	--sapphire: #5277c3;
+	--ice: #7ebae4;
+	--ice-tint: #132338;
+	--ice-border: #2a4a73;
+	--fg: #eaf0f6;
+	--fg-body: #c2cedb;
+	--fg-muted: #8392a5;
+	--fg-dim: #556477;
+	--ok: #38b27a;
+	--warn: #d99b38;
+	--err: #df5a5a;
+	--off: #4c5b6e;
+}
+
+@theme inline {
+	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+	html {
+		font-family: var(--font-sans);
+		background-color: var(--bg);
+		color: var(--fg);
+		scroll-behavior: smooth;
+	}
+	body {
+		background-color: var(--bg);
+		color: var(--fg);
+		-webkit-font-smoothing: antialiased;
+	}
+	.font-mono {
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+* {
+	scrollbar-width: thin;
+	scrollbar-color: #2c394d #0b0e13;
+}
+
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: #0b0e13;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #2c394d;
+	border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #3f526e;
+}
