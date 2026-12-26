@@ -150,14 +150,14 @@
 		<!-- Explanation + recessed activation log well -->
 		<div class="grid divide-y divide-[#22262d] lg:grid-cols-[0.38fr_0.62fr] lg:divide-x lg:divide-y-0">
 			<div class="space-y-2.5 bg-[#101215] p-5 text-xs leading-relaxed text-[#7d8794]">
-				<p class="text-[#edf1f5] font-medium">
-					Why a bad firewall rule cannot lock you out
+				<p class="font-medium text-[#edf1f5]">
+					Why a bad firewall rule CANNOT lock you out
 				</p>
 				<p>
-					Every switch activates under <code class="font-mono text-[#7ebae4]">switch-to-configuration test</code>, leaving the boot entry untouched. Deskix writes <code class="font-mono text-[#bcc4ce]">probation.json</code>, holds a systemd sleep inhibitor, and starts a 60-second countdown.
+					Every switch activates under <code class="font-mono text-[#7ebae4]">switch-to-configuration test</code>, leaving the boot entry untouched. Deskix writes <code class="font-mono text-[#bcc4ce]">probation.json</code>, holds a systemd sleep inhibitor, and starts a 60-second countdown
 				</p>
 				<p>
-					Only an authenticated <code class="font-mono text-[#bcc4ce]">HealthAck</code> promotes the generation to boot. If the network drops or a unit fails, the previous generation restores automatically and queues a <code class="font-mono text-[#bcc4ce]">RollbackAlert</code>.
+					Only an authenticated <code class="font-mono text-[#bcc4ce]">HealthAck</code> promotes the generation to boot. If the network drops or a unit fails, the previous generation restores automatically and queues a <code class="font-mono text-[#bcc4ce]">RollbackAlert</code>
 				</p>
 			</div>
 

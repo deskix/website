@@ -43,7 +43,7 @@
 
 	const sandboxTranscript: LogLine[] = [
 		{ tag: 'shell', text: '$ nix run github:deskix/deskix#sandbox', tone: 'ice' },
-		{ tag: 'serve', text: 'deskix 0.3.0 listening on 0.0.0.0:8080', tone: 'ok' },
+		{ tag: 'serve', text: 'server 0.3.0 listening on 0.0.0.0:8080', tone: 'ok' },
 		{ tag: 'auth', text: 'seeded admin user: admin (password: deskix-demo)', tone: 'default' },
 		{ tag: 'vm', text: 'starting sandbox-ws-1 (1280 MiB, 2 cores, headless)', tone: 'default' },
 		{ tag: 'vm', text: 'starting sandbox-ws-2 (1280 MiB, 2 cores, headless)', tone: 'default' },
@@ -77,11 +77,7 @@
 <div class="instrument-frame instrument-active rounded-[3px] border border-[#22262d] bg-[#15181c]">
 	<div class="overflow-hidden rounded-[2px]">
 		<!-- Bezel header bar -->
-		<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#22262d] bg-[#101215] px-3.5 py-2">
-			<span class="font-mono text-[11px] text-[#7d8794]">
-				deskix serve // localhost:8080
-			</span>
-
+		<div class="flex items-center justify-end border-b border-[#22262d] bg-[#101215] px-3.5 py-2">
 			<div class="flex items-center gap-0.5 rounded-[2px] border border-[#22262d] bg-[#060708] p-0.5 text-[11px]">
 				<button
 					type="button"
@@ -163,25 +159,6 @@
 					{/each}
 				</div>
 			{/if}
-		</div>
-
-		<!-- Status strip -->
-		<div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#22262d] bg-[#101215] px-3.5 py-2 font-mono text-[10px] text-[#515a66]">
-			<span class="inline-flex items-center gap-1.5 text-[#7d8794]">
-				<span class="h-1.5 w-1.5 rounded-full bg-[#34b87a]"></span>
-				<span>
-					{activeTab === 'console'
-						? showFleetImg
-							? 'LIVE CAPTURE'
-							: 'LIFECYCLE TRANSCRIPT'
-						: activeTab === 'rollback'
-							? showRollbackVid
-								? 'ROLLBACK CAPTURE'
-								: '60S DEAD-MAN\'S-SWITCH LOG'
-							: 'LOCAL SANDBOX BOOT'}
-				</span>
-			</span>
-			<span>ED25519 SIGNED / TMPFS 0400 / 60S GUARD</span>
 		</div>
 	</div>
 </div>

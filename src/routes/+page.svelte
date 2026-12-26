@@ -3,6 +3,7 @@
 	import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 	import CopyIcon from 'phosphor-svelte/lib/CopyIcon';
 	import TerminalIcon from 'phosphor-svelte/lib/TerminalIcon';
+	import CircuitBg from '#lib/components/CircuitBg.svelte';
 	import ConsolePreview from '#lib/components/ConsolePreview.svelte';
 	import DeskixMark from '#lib/components/DeskixMark.svelte';
 	import RolloutFlow from '#lib/components/RolloutFlow.svelte';
@@ -15,17 +16,17 @@
 		sandbox: {
 			label: 'Sandbox',
 			cmd: 'nix run github:deskix/deskix#sandbox',
-			note: 'Starts deskix serve plus 2 headless NixOS VMs (login: admin / deskix-demo).'
+			note: 'Starts the server plus 2 headless NixOS VMs (login: admin / deskix-demo)'
 		},
 		server: {
 			label: 'Server',
 			cmd: 'nix run github:deskix/deskix -- serve',
-			note: 'Launches the control plane and embedded web UI on http://localhost:8080.'
+			note: 'Launches the control plane and embedded web UI on http://localhost:8080'
 		},
 		bind: {
 			label: 'Bind',
 			cmd: 'nix run github:deskix/deskix#deskix-node -- bind http://10.0.2.2:8080',
-			note: 'Generates an Ed25519 keypair and prints a 6-digit approval code.'
+			note: 'Generates an Ed25519 keypair and prints a 6-digit approval code'
 		}
 	};
 
@@ -33,32 +34,32 @@
 		{
 			name: 'Zero-password bind',
 			detail:
-				'Per-node Ed25519 keypair, 6-digit code approval, outbound WebSocket challenge-response.'
+				'Per-node Ed25519 keypair, 6-digit code approval, outbound WebSocket challenge-response'
 		},
 		{
 			name: 'RAM-only secrets',
 			detail:
-				'ChaCha20-Poly1305 at rest in SQLite, pushed over WebSocket to /run/deskix-secrets/ (tmpfs, 0400).'
+				'ChaCha20-Poly1305 at rest in SQLite, pushed over WebSocket to /run/deskix-secrets/ (tmpfs, 0400)'
 		},
 		{
 			name: 'Built-in binary cache',
 			detail:
-				'Isolated per-target builds, Ed25519 closure signing, authenticated /cache/* with dynamic .narinfo signing.'
+				'Isolated per-target builds, Ed25519 closure signing, authenticated /cache/* with dynamic .narinfo signing'
 		},
 		{
 			name: 'Org -> Group -> Node',
 			detail:
-				'Shared org defaults, list merging, branch or 40-char nixpkgs commit pins, custom.nix escape hatches.'
+				'Shared org defaults, list merging, branch or 40-char nixpkgs commit pins, custom.nix escape hatches'
 		},
 		{
 			name: 'Dry runs & canaries',
 			detail:
-				'Pre-build diff previews, readable Nix eval errors, canary node targeting, live build and activation logs.'
+				'Pre-build diff previews, readable Nix eval errors, canary node targeting, live build and activation logs'
 		},
 		{
 			name: 'Revocation & audit',
 			detail:
-				'Argon2id admin auth, revoked-key denylist that wipes RAM secrets and halts reconnects, searchable audit ledger.'
+				'Argon2id admin auth, revoked-key denylist that wipes RAM secrets and halts reconnects, searchable audit ledger'
 		}
 	];
 
@@ -104,9 +105,6 @@
 					<DeskixMark size={18} />
 					<span>Deskix</span>
 				</a>
-				<span class="rounded-[2px] border border-[#22262d] bg-[#060708] px-1.5 py-0.5 font-mono text-[10px] text-[#7d8794]">
-					v0.3.0
-				</span>
 			</div>
 
 			<nav class="hidden items-center gap-5 text-xs text-[#7d8794] md:flex" aria-label="Primary">
@@ -134,50 +132,24 @@
 		</div>
 	</header>
 
-	<main class="relative overflow-x-clip">
-		<!-- Subtle 4% opacity orthogonal PCB/bus schematic band across top canvas edge -->
-		<svg
-			viewBox="0 0 1440 220"
-			preserveAspectRatio="xMidYMin slice"
-			class="pointer-events-none absolute inset-x-0 top-0 h-[220px] w-full opacity-[0.04]"
-			aria-hidden="true"
-		>
-			<g fill="none" stroke="#edf1f5" stroke-width="1">
-				<path d="M 0 36 H 220 L 260 76 H 520 V 140 H 780 L 820 100 H 1160 L 1200 60 H 1440" />
-				<path d="M 0 56 H 212 L 252 96 H 496 V 164 H 804 L 844 124 H 1172 L 1212 84 H 1440" />
-				<path d="M 140 0 V 110 L 180 150 H 380 V 220" />
-				<path d="M 640 0 V 64 L 680 104 H 960 V 196 H 1300 V 220" />
-				<path d="M 1040 0 V 48 L 1080 88 H 1360 V 160 H 1440" />
-				<rect x="504" y="124" width="32" height="32" />
-				<rect x="944" y="88" width="32" height="32" />
-			</g>
-			<g fill="#edf1f5">
-				<rect x="218" y="34" width="4" height="4" />
-				<rect x="518" y="74" width="4" height="4" />
-				<rect x="518" y="138" width="4" height="4" />
-				<rect x="778" y="138" width="4" height="4" />
-				<rect x="1158" y="98" width="4" height="4" />
-				<rect x="378" y="148" width="4" height="4" />
-				<rect x="958" y="102" width="4" height="4" />
-				<rect x="958" y="194" width="4" height="4" />
-				<rect x="1298" y="194" width="4" height="4" />
-				<rect x="1358" y="86" width="4" height="4" />
-			</g>
-		</svg>
+	<main class="relative overflow-x-clip bg-[#090a0c]">
+		<CircuitBg class="opacity-[0.045]" />
 
 		<div class="relative z-10 mx-auto max-w-[1180px] space-y-20 px-5 py-12 sm:py-16">
 			<!-- Hero -->
 			<section class="grid items-start gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-12">
 				<div class="space-y-6">
 					<div class="space-y-3.5">
-						<div class="font-mono text-[11px] tracking-[0.12em] text-[#7d8794] uppercase">
-							POWERED BY NIXOS / v0.3.0 / APACHE-2.0
+						<div class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
+							<span class="text-[#4f80d8]">POWERED BY</span>
+							<span class="text-[#7ebae4]"> NIXOS</span>
 						</div>
-						<h1 class="font-sans text-3xl leading-[1.1] font-semibold tracking-tight text-[#edf1f5] sm:text-[40px]">
-							Declarative Linux fleet management that cannot brick itself.
+						<h1 class="font-sans text-3xl leading-[1.12] font-semibold tracking-tight text-[#edf1f5] sm:text-[40px]">
+							<span class="block">Total control over Linux fleets,</span>
+							<span class="block">at your fingertips</span>
 						</h1>
 						<p class="max-w-[54ch] text-sm leading-relaxed text-[#bcc4ce]">
-							Open-source control plane for NixOS workstations and endpoints. Push signed closures over pull-only WebSockets, deliver secrets straight to RAM, and automatically revert any switch that loses connectivity.
+							Open-source control plane for NixOS workstations and endpoints. Push signed closures over pull-only WebSockets, deliver secrets straight to RAM, and automatically revert any switch that loses connectivity
 						</p>
 					</div>
 
@@ -219,10 +191,6 @@
 							<div class="text-xs text-[#7d8794]">{heroCommands[activeCmd].note}</div>
 						</div>
 					</div>
-
-					<div class="font-mono text-[11px] text-[#7d8794]">
-						Single Rust binary / Zero fleet SSH keys / Pull + Ed25519 signed closures
-					</div>
 				</div>
 
 				<ConsolePreview />
@@ -234,9 +202,6 @@
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						The 60-second Dead-Man's-Switch
 					</h2>
-					<span class="font-mono text-[11px] text-[#7d8794]">
-						switch-to-configuration test / sleep inhibitor / HealthAck
-					</span>
 				</div>
 
 				<RolloutFlow />
@@ -249,10 +214,10 @@
 						Zero-trust pull architecture
 					</h2>
 					<p class="text-sm leading-relaxed text-[#7d8794]">
-						Conventional MDMs push changes over fleet-wide root SSH keys and mix secrets into world-readable configs. Deskix inverts the trust boundary.
+						Conventional MDMs push changes over fleet-wide root SSH keys and mix secrets into world-readable configs. Deskix inverts the trust boundary
 					</p>
 					<p class="text-sm leading-relaxed text-[#7d8794]">
-						Endpoints initiate outbound WebSockets, prove identity with per-node Ed25519 keys, and only activate closures signed by your org key. Secrets never touch <code class="font-mono text-[#bcc4ce]">deskix-policy.json</code> or <code class="font-mono text-[#bcc4ce]">/nix/store</code>.
+						Endpoints initiate outbound WebSockets, prove identity with per-node Ed25519 keys, and only activate closures signed by your org key. Secrets never touch <code class="font-mono text-[#bcc4ce]">deskix-policy.json</code> or <code class="font-mono text-[#bcc4ce]">/nix/store</code>
 					</p>
 				</div>
 
@@ -272,7 +237,6 @@
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Declarative modules
 					</h2>
-					<span class="font-mono text-[11px] text-[#7d8794]">deskix.nixosModules.default</span>
 				</div>
 
 				<div class="grid items-start gap-6 md:grid-cols-2">
@@ -350,10 +314,6 @@
 						</div>
 					</div>
 				</div>
-
-				<div class="border-t border-[#22262d] pt-3 text-xs text-[#7d8794]">
-					The module selects <code class="font-mono text-[#bcc4ce]">packages.deskix</code> for the control plane and lean <code class="font-mono text-[#bcc4ce]">packages.deskix-node</code> (<code class="font-mono text-[#bcc4ce]">--no-default-features</code>) for endpoints, so web UI changes never force managed nodes to rebuild.
-				</div>
 			</section>
 
 			<!-- Section D: Self-Hosted vs Deskix Cloud -->
@@ -362,17 +322,13 @@
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
 						Deployment options
 					</h2>
-					<span class="text-xs text-[#7d8794]">Run free self-hosted today, reserve early access for Cloud</span>
 				</div>
 
 				<div class="grid items-start border-t border-b border-[#22262d] lg:grid-cols-[0.9fr_1.1fr]">
 					<div class="space-y-5 py-6 lg:border-r lg:border-[#22262d] lg:pr-10">
 						<div class="space-y-1">
-							<div class="font-mono text-[10px] tracking-[0.12em] text-[#7d8794] uppercase">
-								FREE / APACHE-2.0
-							</div>
 							<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Self-Hosted</h3>
-							<p class="text-xs text-[#7d8794]">Single Rust binary on your own hardware, unlimited nodes.</p>
+							<p class="text-xs text-[#7d8794]">Single Rust binary on your own hardware, unlimited nodes</p>
 						</div>
 
 						<ul class="divide-y divide-[#22262d] border-t border-b border-[#22262d] text-xs text-[#bcc4ce]">
@@ -412,12 +368,12 @@
 
 					<div class="space-y-5 border-t border-[#22262d] py-6 lg:border-t-0 lg:pl-10">
 						<div class="space-y-1">
-							<div class="font-mono text-[10px] tracking-[0.12em] text-[#7ebae4] uppercase">
-								$8 / NODE / MO / EARLY ACCESS
+							<div class="flex flex-wrap items-baseline gap-2.5">
+								<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Deskix Cloud</h3>
+								<span class="font-mono text-[11px] text-[#7d8794]">$8 / node / mo / early access</span>
 							</div>
-							<h3 class="font-sans text-base font-semibold text-[#edf1f5]">Deskix Cloud</h3>
 							<p class="text-xs text-[#7d8794]">
-								Planned managed control plane, private binary cache, and remote builders. Not launched yet.
+								Planned managed control plane, private binary cache, and remote builders. Not launched yet
 							</p>
 						</div>
 

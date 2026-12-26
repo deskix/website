@@ -43,7 +43,7 @@
 
 		const cleanEmail = email.trim();
 		if (!cleanEmail || !cleanEmail.includes('@')) {
-			errorMsg = 'Enter a valid work email.';
+			errorMsg = 'Enter a valid work email';
 			return;
 		}
 
@@ -69,7 +69,7 @@
 				})
 			});
 			if (!res.ok) {
-				let message = 'Could not submit request. Please try again or email hello@deskix.dev.';
+				let message = 'Could not submit request. Please try again or email hello@deskix.dev';
 				try {
 					const payload = (await res.json()) as { errors?: Array<{ message?: string }> };
 					const detail = payload.errors
@@ -85,7 +85,7 @@
 			submitted = 'api';
 		} catch (err) {
 			errorMsg =
-				err instanceof Error ? err.message : 'Could not submit request. Email hello@deskix.dev.';
+				err instanceof Error ? err.message : 'Could not submit request. Email hello@deskix.dev';
 		} finally {
 			busy = false;
 		}
@@ -114,14 +114,14 @@
 			<span>On the waitlist</span>
 		</div>
 		<p class="text-xs leading-relaxed text-[#bcc4ce]">
-			Recorded for <span class="font-mono text-[#edf1f5]">{email.trim()}</span> ({nodeCount} nodes, {selectedKinds.join(', ')}). We will follow up when early access opens.
+			Recorded for <span class="font-mono text-[#edf1f5]">{email.trim()}</span> ({nodeCount} nodes, {selectedKinds.join(', ')}). We will follow up when early access opens
 		</p>
 	</div>
 {:else if submitted === 'mailto'}
 	<div class="space-y-3 rounded-[2px] border border-[#26466d] bg-[#101b29] p-4">
 		<div class="text-xs font-semibold text-[#7ebae4]">One quick click to send</div>
 		<p class="text-xs leading-relaxed text-[#bcc4ce]">
-			Direct form submission is being wired up. Send your details via email or copy the summary below to <span class="font-mono text-[#edf1f5]">{CONTACT_EMAIL}</span>.
+			Direct form submission is being wired up. Send your details via email or copy the summary below to <span class="font-mono text-[#edf1f5]">{CONTACT_EMAIL}</span>
 		</p>
 		<pre class="overflow-x-auto rounded-[2px] border border-[#22262d] bg-[#060708] p-2.5 font-mono text-[11px] text-[#bcc4ce]">{summaryText}</pre>
 		<div class="flex flex-wrap items-center gap-2">
