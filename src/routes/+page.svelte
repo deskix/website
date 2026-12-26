@@ -198,17 +198,21 @@
 								</button>
 							</div>
 						</div>
+
+						<div class="border-t border-[#22262d] bg-[#101215] px-4 py-2 text-[11px] leading-snug text-[#7d8794]">
+							<span class="font-medium text-[#7ebae4]">NixOS only:</span> both the control server and every managed node must run NixOS
+						</div>
 					</div>
 				</div>
 				</div>
 			</section>
 
 			<div class="space-y-16 pt-10 pb-14 sm:space-y-20 sm:pt-16 sm:pb-20">
-			<!-- Section A: Unbrickable by design -->
+			<!-- Section A: Unbreakable by design -->
 			<section id="rollbacks" class="scroll-mt-16 space-y-4">
 				<div class="flex flex-wrap items-end justify-between gap-2">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
-						Unbrickable by design
+						Unbreakable by design
 					</h2>
 				</div>
 
