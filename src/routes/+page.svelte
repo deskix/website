@@ -205,11 +205,11 @@
 				</div>
 			</section>
 
-			<!-- Section A: 60-Second Dead-Man's-Switch -->
+			<!-- Section A: Unbrickable by design -->
 			<section id="rollbacks" class="space-y-4">
 				<div class="flex flex-wrap items-end justify-between gap-2">
 					<h2 class="font-sans text-lg font-semibold tracking-tight text-[#edf1f5]">
-						The 60-second Dead-Man's-Switch
+						Unbrickable by design
 					</h2>
 				</div>
 
