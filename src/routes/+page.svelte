@@ -23,7 +23,7 @@
 		},
 		bind: {
 			label: 'Bind',
-			cmd: 'nix run github:deskix/deskix#deskix-node -- bind http://10.0.2.2:8080',
+			cmd: 'nix run github:deskix/deskix#deskix-node -- bind http://<server-ip>:8080',
 			note: 'Connect a NixOS machine to your server with a unique per-machine key and one-click approval, without sharing passwords or root SSH access'
 		}
 	};
